@@ -4,6 +4,8 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import FadeInSection from '../../components/FadeInSection.astro';
 import VideoGrid from '../../components/VideoGrid.astro';
+import Timeline from '../../components/Timeline.astro';
+import QuoteList from '../../components/QuoteList.astro';
 
 export type Season = CollectionEntry<'seasons'>;
 
@@ -33,11 +35,14 @@ const { Content } = await render(season);
         </article>
     </FadeInSection>
 
-    <!-- TODO: FadeInSection ==> Timeline -->
+    <FadeInSection>
+        <QuoteList items={season.data.quotes} />
+    </FadeInSection>
+    
+    <FadeInSection>
+        <Timeline items={season.data.timeline} />
+    </FadeInSection>
 
-    <!-- TODO: FadeInSection ==> QuoteCarousel -->
-
-    <!-- TODO: FadeInSection ==> VideoGrid -->
     <FadeInSection>
         <VideoGrid videos={season.data.videos} />
     </FadeInSection>

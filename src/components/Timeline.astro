@@ -1,0 +1,59 @@
+---
+interface TimelineItem {
+  date: string;
+  type: string;
+  description?: string;
+}
+
+interface Props {
+  items: TimelineItem[];
+}
+
+const { items = [] } = Astro.props;
+---
+
+{items.length > 0 && (
+  <section aria-labelledby="timeline-heading">
+    <h2 id="timeline-heading">Season Timeline</h2>
+    <ol class="timeline-list">
+      {items.map((item) => (
+        <li class="timeline-item">
+            <span class="text-overline">{item.date}</span>
+            <p class="text-caption">{item.type}</p>
+            {item.description && <p>{item.description}</p>}
+        </li>
+      ))}
+    </ol>
+  </section>
+)}
+
+<style>
+  .timeline-list {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 1.5rem;
+    border-left: 2px solid var(--border);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 1.5rem;
+  }
+
+  .timeline-item:last-child {
+    padding-bottom: 0;
+  }
+
+  /* Timeline dot on the vertical line */
+  .timeline-item::before {
+    content: "";
+    position: absolute;
+    left: calc(-1.5rem - 6px);
+    top: 0.35rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--accent);
+    border: 2px solid var(--bg);
+  }
+</style>

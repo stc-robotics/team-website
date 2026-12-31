@@ -1,0 +1,26 @@
+---
+interface QuoteListItem {
+    author: string
+    text: string
+}
+
+interface Props {
+    items: QuoteListItem[];
+}
+
+const { items = [] } = Astro.props;
+---
+
+{items.length > 0 && (
+    <section>
+        <h2>Team Comments</h2>
+        <ol>
+            {items.map((item) => (
+                <li>
+                    <span>{item.author}</span>
+                    <p>{item.text}</p>
+                </li>
+            ))}
+        </ol>
+    </section>
+)}
