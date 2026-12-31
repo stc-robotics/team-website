@@ -1,0 +1,33 @@
+---
+interface Video {
+    title: string;
+    youtubeId: string
+}
+const { videos } = Astro.props as { videos: Video[] };
+---
+<section class="video-grid">
+    {videos.map((video) => (
+        <a
+            href={`https://www.youtube.com/watch?v=${video.youtubeId}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="video-card"
+        >
+            <img
+                src={`https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`}
+                alt={video.title}
+                loading="lazy"
+            />
+            <h3>{video.title}</h3>
+        </a>
+    ))}
+</section>
+
+<style>
+    .video-grid {
+        display: grid;
+    }
+    .video-card {
+        max-width: 320px;
+    }
+</style>

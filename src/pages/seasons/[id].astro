@@ -1,0 +1,44 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FadeInSection from '../../components/FadeInSection.astro';
+import VideoGrid from '../../components/VideoGrid.astro';
+
+export type Season = CollectionEntry<'seasons'>;
+
+interface Props {
+  season: Season
+}
+
+export async function getStaticPaths() {
+    const seasons = await getCollection('seasons');
+    return seasons.map((season: Season) => ({
+        params: { id: season.id },
+        props: { season },
+    }))
+}
+
+const { season } = Astro.props;
+const { Content } = await render(season);
+---
+
+<BaseLayout title={season.data.title}>
+    <h1>{season.data.title}</h1>
+    <p>{season.data.summary}</p>
+
+    <FadeInSection>
+        <article class="prose">
+            <Content />
+        </article>
+    </FadeInSection>
+
+    <!-- TODO: FadeInSection ==> Timeline -->
+
+    <!-- TODO: FadeInSection ==> QuoteCarousel -->
+
+    <!-- TODO: FadeInSection ==> VideoGrid -->
+    <FadeInSection>
+        <VideoGrid videos={season.data.videos} />
+    </FadeInSection>
+</BaseLayout>

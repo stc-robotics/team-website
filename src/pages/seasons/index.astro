@@ -1,0 +1,124 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import FadeInSection from "../../components/FadeInSection.astro";
+import type { Season } from './[id].astro'
+
+const allSeasons = await getCollection("seasons");
+
+const sortedSeasons = allSeasons.sort((a: Season, b: Season) => b.data.year - a.data.year);
+---
+
+<BaseLayout
+  title="All Seasons"
+  description="Browse every season, match timeline, teammate quote, and highlight reel."
+>
+  <header class="page-header">
+    <h1>Seasons</h1>
+    <p>Explore our team history, match timelines, and highlight reels by season.</p>
+  </header>
+
+  {sortedSeasons.length === 0 ? (
+    <p>No seasons found. Add a Markdown file to <code>src/data/seasons/</code> to get started.</p>
+  ) : (
+    <div class="seasons-grid">
+      {sortedSeasons.map((season: Season) => (
+        <FadeInSection>
+          <a href={`/seasons/${season.id}`} class="season-card">
+            <div class="card-meta">
+              <span class="year-badge">{season.data.year}</span>
+              <span class="counts">
+                {season.data.timeline.length} Events &bull; {season.data.videos.length} Videos
+              </span>
+            </div>
+            <h2>{season.data.title}</h2>
+            <p>{season.data.summary}</p>
+            <span class="read-more">View Season &rarr;</span>
+          </a>
+        </FadeInSection>
+      ))}
+    </div>
+  )}
+</BaseLayout>
+
+<style>
+  .page-header {
+    margin-bottom: 2rem;
+  }
+
+  .page-header h1 {
+    margin: 0 0 0.5rem 0;
+    font-size: 2rem;
+    letter-spacing: -0.02em;
+  }
+
+  .page-header p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 1.05rem;
+  }
+
+  .seasons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .season-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .season-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: 0 10px 20px -10px rgba(15, 23, 42, 0.12);
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  .year-badge {
+    background-color: var(--accent-muted);
+    color: var(--accent);
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid var(--accent);
+  }
+
+  .counts {
+    color: var(--text-muted);
+  }
+
+  .season-card h2 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.25rem;
+  }
+
+  .season-card p {
+    margin: 0 0 1.25rem 0;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    flex: 1;
+  }
+
+  .read-more {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--accent);
+  }
+</style>
